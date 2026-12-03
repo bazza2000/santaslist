@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Santa's List</title>
+<meta name="description" content="Santa's List: is your child on the Good List? Free on Google Play, coming soon to iPhone.">
+<meta name="robots" content="noindex">
+<!-- One link for every phone: shared verdicts and the app's own Share button point here.
+     Android goes to Google Play (keeping the share tag so Play Console counts the installs),
+     iPhone goes to the App Store once IOS_LIVE is true. No cookies, no analytics, nothing stored. -->
+<style>
+body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;line-height:1.5;color:#fff;text-align:center;
+  background:linear-gradient(#0e1d52,#050822);display:flex;align-items:center;justify-content:center}
+main{max-width:420px;padding:32px 20px}
+h1{font-size:2.2rem;margin:0 0 4px;color:#ffd36e}
+p{margin:8px 0;color:#e8f0ff}
+.star{font-size:2.4rem;color:#ffd36e}
+a.btn{display:block;margin:14px auto;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none;max-width:300px}
+.play{background:linear-gradient(#ffe08a,#f5a524);color:#4a2e00}
+.apple{background:#fff;color:#0e1d52}
+.soon{margin:14px auto;padding:12px 16px;border:1px solid #ffd36e66;border-radius:16px;max-width:300px}
+.small{font-size:.85rem;opacity:.75}
+[hidden]{display:none!important}
+</style>
+</head><body><main>
+<div class="star">★</div>
+<h1>Santa's List</h1>
+<p>Hold your thumb on the print and find out if you're on Santa's Good List!</p>
+<a id="play" class="btn play" href="https://play.google.com/store/apps/details?id=org.bazza.android.santaslistfree&amp;referrer=utm_source%3Dshare_verdict">Get it free on Google Play</a>
+<a id="apple" class="btn apple" href="https://apps.apple.com/app/id6835124198" hidden>Download on the App Store</a>
+<div id="soon" class="soon">🎄 <strong>Coming soon to iPhone.</strong><br><span class="small">The iPhone app is on its way to the App Store.</span></div>
+<p class="small" id="note"></p>
+<p class="small"><a href="../privacy/" style="color:#ffd36e">Privacy policy</a></p>
+</main>
+<script>
+(function () {
+  // Set to true when the iPhone app is live on the App Store.
+  var IOS_LIVE = false;
+  var APP_STORE = "https://apps.apple.com/app/id6835124198";
+  // ?from=share_app (the app's Share button) or the default share_verdict (a shared verdict picture).
+  var from = (new URLSearchParams(location.search).get("from") || "share_verdict").replace(/[^a-z0-9_]/gi, "").slice(0, 30) || "share_verdict";
+  var PLAY = "https://play.google.com/store/apps/details?id=org.bazza.android.santaslistfree&referrer=" + encodeURIComponent("utm_source=" + from);
+
+  var ua = navigator.userAgent || "";
+  var android = /android/i.test(ua);
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+  var play = document.getElementById("play"), apple = document.getElementById("apple"), soon = document.getElementById("soon");
+  play.href = PLAY;
+  if (IOS_LIVE) { apple.hidden = false; soon.hidden = true; }
+
+  if (android) {
+    soon.hidden = true; apple.hidden = true;
+    document.getElementById("note").textContent = "Opening Google Play…";
+    location.replace(PLAY);
+  } else if (ios) {
+    if (IOS_LIVE) { location.replace(APP_STORE); document.getElementById("note").textContent = "Opening the App Store…"; }
+    else { document.getElementById("note").textContent = "Got an Android phone too? It's free on Google Play."; }
+  }
+})();
+</script>
+</body></html>
