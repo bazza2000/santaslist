@@ -1,0 +1,2 @@
+Fredoka: SIL Open Font License 1.1, https://openfontlicense.org (https://github.com/hafontia/Fredoka)
+Mountains of Christmas: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
